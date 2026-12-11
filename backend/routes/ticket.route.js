@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const protect = require("../middleware/authMiddleware");
+const protect = require("../middleware/auth.middleware");
 
 const {
     createTicket,
@@ -9,7 +9,7 @@ const {
     getTicketById,
     updateTicket,
     deleteTicket
-} = require("../controllers/ticketController");
+} = require("../controllers/ticket.controller");
 
 // All routes below require authentication
 router.use(protect);
