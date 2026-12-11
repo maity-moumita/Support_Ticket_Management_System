@@ -47,7 +47,6 @@ ticketflow-mern/
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
-cd ticketflow-mern
 ```
 
 ### 2. Set up the backend
