@@ -5,7 +5,7 @@ TicketFlow is a support ticket manager built with the MERN stack (MongoDB, Expre
 
 ## Built with
 
-**Frontend:** React, JavaScript, CSS, and the Fetch API (or Axios)
+**Frontend:** React, JavaScript, CSS, and the Fetch API
 
 **Backend:** Node.js, Express, REST APIs, JSON Web Tokens and bcrypt
 
