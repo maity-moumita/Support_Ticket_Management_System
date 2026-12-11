@@ -1,4 +1,4 @@
-const Ticket = require("../models/Ticket");
+const Ticket = require("../models/ticket.model");
 
 // Create Ticket
 const createTicket = async (req, res) => {

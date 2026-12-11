@@ -1,8 +1,7 @@
-const User = require("../models/User");
+const User = require("../models/user.model");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-// Login User
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -14,12 +13,18 @@ const loginUser = async (req, res) => {
         }
 
         const user = await User.findOne({
-            email: email.toLowerCase()
-        });
+            email: email.trim().toLowerCase()
+        }).select("+password");
 
         if (!user) {
             return res.status(401).json({
                 message: "Invalid email or password"
+            });
+        }
+
+        if (!user.password) {
+            return res.status(500).json({
+                message: "User password is not configured"
             });
         }
 
@@ -51,6 +56,8 @@ const loginUser = async (req, res) => {
         });
 
     } catch (error) {
+        console.log("Login Error:", error);
+
         res.status(500).json({
             message: error.message
         });
